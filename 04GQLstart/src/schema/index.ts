@@ -1,6 +1,7 @@
 export const typeDefs = `#graphql
 
     type Cast {
+        _id: ID!,
         name: String!,
         sex: String!,
         roles: [String!]!
@@ -17,9 +18,9 @@ export const typeDefs = `#graphql
     }
 
     input CastInput {
-        name: String!,
-        sex: String!,
-        roles: [String!]!
+        name: String,
+        sex: String,
+        roles: [String!]
     }
 
     input PeliculaInput {
@@ -28,7 +29,7 @@ export const typeDefs = `#graphql
         runtime: Int!,
         year: Int!,
         recordingFormat: [String!]!,
-        cast: [CastInput!]!
+        cast: [ID!]!
     }
 
     input PeliculaChangeInput {
@@ -37,19 +38,23 @@ export const typeDefs = `#graphql
         runtime: Int,
         year: Int,
         recordingFormat: [String!],
-        cast: [CastInput!]
+        cast: [ID!]
     }
 
     type Query {
         peliculas: [Pelicula!]!
         pelicula(id: ID!): Pelicula
         peliculasPorDirector(director: String!): [Pelicula!]!
+        actores: [Cast!]!
+        actor(id: ID!): Cast
     }
 
     type Mutation {
         crearPelicula(input: PeliculaInput!): Pelicula!
-        actualizarPelicula(id: ID!, input: PeliculaInput!): Pelicula
         cambiarPelicula(id: ID!, input: PeliculaChangeInput!): Pelicula
         eliminarPelicula(id: ID!): Pelicula
+        crearActor(input: CastInput!): Cast!
+        actualizarActor(id: ID!, input: CastInput!): Cast
+        eliminarActor(id: ID!): Cast
     }
 `

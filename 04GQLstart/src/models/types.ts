@@ -1,9 +1,16 @@
 import type { ObjectId } from "mongodb";
 
 export type CastT = {
+    _id?: ObjectId,
     name: string,
     sex: string,
     roles: string[]
+}
+
+export type CastPatchT = {
+    name?: string,
+    sex?: string,
+    roles?: string[]
 }
 
 export type FilmT = {
@@ -13,7 +20,7 @@ export type FilmT = {
     runtime: number,
     year: number,
     recordingFormat: string[],
-    cast: CastT[]
+    cast: CastT[] | ObjectId[] | string[]
 }
 
 export type FilmPatchT = {
@@ -22,5 +29,5 @@ export type FilmPatchT = {
     runtime?: number,
     year?: number,
     recordingFormat?: string[],
-    cast?: CastT[]
+    cast?: CastT[] | ObjectId[] | string[]
 }
