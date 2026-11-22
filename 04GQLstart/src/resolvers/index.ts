@@ -16,7 +16,8 @@ export const resolvers = {
         },
         peliculasPorDirector: (_:unknown, args: { director: string}) => {
             const { director } = args;
-            return []
+            const collection = getPeliculasCollection();
+            return collection.find({ director }).toArray();
         }
     },
     Mutation:{
@@ -34,14 +35,23 @@ export const resolvers = {
             return nuevaPeliConId;
         },
         actualizarPelicula: (_:unknown, args: { id: string, input: FilmT}) => {
-
-            return null
+            const collection = getPeliculasCollection();
+            const id = new ObjectId(args.id);
+            return collection.findOneAndReplace({ _id: id }, args.input);
         },
         cambiarPelicula: (_:unknown, args: { id: string, input: FilmPatchT}) => {
-            return null
+            const collection = getPeliculasCollection();
+            const id = new ObjectId(args.id);
+            return collection.findOneAndUpdate(
+                { _id: id },
+                { $set: args.input },
+                { returnDocument: "after" }
+            );
         },
         eliminarPelicula: (_:unknown, args: {id: string}) => {
-            return null
+            const collection = getPeliculasCollection();
+            const id = new ObjectId(args.id);
+            return collection.findOneAndDelete({ _id: id });
         }
     }
 };
